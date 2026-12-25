@@ -1,5 +1,5 @@
 
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, redirect
 
 app = Flask(__name__)
 
@@ -10,27 +10,27 @@ students = []
 def home():
     return render_template("index.html")
 
-# Add new student
+
 @app.route("/add_student", methods=["POST"])
 def add_student():
-
-    name = request.form["name"]
-    roll = request.form["roll"]
-    email = request.form["email"]
-    department = request.form["department"]
-    phone = request.form["phone"]
-
     student = {
-        "name": name,
-        "roll": roll,
-        "email": email,
-        "department": department,
-        "phone": phone
+        "id": len(students) + 1,
+        "name": request.form["name"],
+        "roll": request.form["roll"],
+        "email": request.form["email"],
+        "department": request.form["department"],
+        "phone": request.form["phone"]
     }
 
     students.append(student)
 
-    return "Student added successfully!"
+    return redirect("/students")
+
+
+@app.route("/students")
+def view_students():
+    return render_template("students.html", students=students)
+
 
 if __name__ == "__main__":
     app.run(debug=True)
