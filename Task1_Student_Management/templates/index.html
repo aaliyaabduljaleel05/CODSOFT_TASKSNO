@@ -7,23 +7,45 @@
 
     <title>Student Management System</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
 
-    <h1>Student Management System</h1>
+    <div class="container">
 
-    <h2>Welcome to Our Portal</h2>
+        <h1>Student Management System</h1>
 
-    <p>
-        Manage student records easily
-        and efficiently.
-    </p>
+        <h2>Register New Student</h2>
 
-    <button>Add Student</button>
-    <button>View Students</button>
+        <form action="/add_student" method="POST">
+
+            <label>Student Name</label>
+            <input type="text" name="name"
+            placeholder="Enter student name" required>
+
+            <label>Roll Number</label>
+            <input type="text" name="roll"
+            placeholder="Enter roll number" required>
+
+            <label>Email</label>
+            <input type="email" name="email"
+            placeholder="Enter email" required>
+
+            <label>Department</label>
+            <input type="text" name="department"
+            placeholder="Enter department" required>
+
+            <label>Phone Number</label>
+            <input type="tel" name="phone"
+            placeholder="Enter phone number" required>
+
+            <button type="submit">Add Student</button>
+
+        </form>
+
+    </div>
 
 </body>
 </html>
