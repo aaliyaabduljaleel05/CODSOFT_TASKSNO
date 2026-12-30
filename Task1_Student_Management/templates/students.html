@@ -17,7 +17,6 @@
 
         <h1>Student Records</h1>
 
-        <!-- Search Students -->
         <form action="/students" method="GET">
 
             <label>Search Students</label>
@@ -37,7 +36,7 @@
 
         <h2>Student Details</h2>
 
-        <table border="1" width="100%">
+        <table>
 
             <thead>
                 <tr>
@@ -68,11 +67,12 @@
                             Edit
                         </a>
 
-                        <form action="/delete_student/{{ student.id }}"
-                        method="POST">
-
+                        <form
+                            action="/delete_student/{{ student.id }}"
+                            method="POST"
+                            onsubmit="return confirm('Are you sure you want to delete this student?');"
+                        >
                             <button type="submit">Delete</button>
-
                         </form>
                     </td>
                 </tr>
