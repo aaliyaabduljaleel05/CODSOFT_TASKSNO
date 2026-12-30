@@ -5,7 +5,7 @@
 
 The Student Management System is a web-based application developed using Python Flask and MySQL.
 
-It helps administrators manage student information and maintain academic records through a simple interface.
+It helps administrators manage student information through a simple and user-friendly interface.
 
 ## Technologies Used
 
@@ -22,33 +22,40 @@ It helps administrators manage student information and maintain academic records
 2. View Student Records
 3. Edit Student Details
 4. Delete Student Records
-5. Admin Dashboard
-6. Total Student Count
-7. MySQL Database Integration
+5. Delete Confirmation
+6. Search Students by Name
+7. Search Students by Roll Number
+8. Search Students by Department
+9. Admin Dashboard
+10. Total Registered Student Count
 
 ## Project Structure
 
+```text
 Task1_Student_Management/
-|
-|-- app.py
-|-- db.py
-|-- database.sql
-|-- requirements.txt
-|
-|-- templates/
-|   |-- index.html
-|   |-- students.html
-|   |-- edit_student.html
-|   |-- dashboard.html
-|
-|-- static/
-    |-- style.css
+│
+├── app.py
+├── db.py
+├── database.sql
+├── requirements.txt
+├── README.md
+├── .gitignore
+│
+├── templates/
+│   ├── index.html
+│   ├── students.html
+│   ├── edit_student.html
+│   └── dashboard.html
+│
+└── static/
+    └── style.css
+```
 
 ## Database
 
-The application uses MySQL to store student information.
+The project uses MySQL.
 
-The database includes tables for:
+The database schema contains:
 
 - Students
 - Teachers
@@ -56,36 +63,42 @@ The database includes tables for:
 - Exams
 - Fees
 
+The current Flask application implements student registration and student record management.
+
 ## Installation
 
-Install the required Python packages:
+Install the required packages:
 
+```bash
 pip install -r requirements.txt
+```
 
 ## Database Configuration
 
-Configure the following environment variables
-in your hosting environment:
+1. Create a MySQL database using the supplied `database.sql` file.
+2. Configure these environment variables:
 
+```text
 DB_HOST
 DB_USER
 DB_PASSWORD
 DB_NAME
+```
 
-Never publish database passwords in GitHub.
+3. Never publish real database credentials on GitHub.
 
-## Running the Application
+## Run the Application
 
 After configuring Python and MySQL:
 
+```bash
 python app.py
+```
 
 ## Project Status
 
-Development in progress.
+Source code preparation in progress. Runtime testing and database integration verification are still pending.
 
 ## Internship
 
-Developed as part of the CodSoft
-Full Stack Web Development Internship.
-
+Developed as part of the CodSoft Full Stack Web Development Internship.
