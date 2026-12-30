@@ -1,1 +1,38 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Student Management Dashboard</h1>
+
+        <h2>Welcome, Administrator!</h2>
+
+        <p>Manage your student records from one place.</p>
+
+        <div class="dashboard-menu">
+
+            <a href="/" class="view-btn">
+                Register Student
+            </a>
+
+            <a href="/students" class="view-btn">
+                View Students
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
