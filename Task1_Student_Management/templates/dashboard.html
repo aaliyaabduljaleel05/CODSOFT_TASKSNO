@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Student Management Dashboard</title>
 
     <link rel="stylesheet"
@@ -20,6 +21,14 @@
 
         <p>Manage your student records from one place.</p>
 
+        <div class="dashboard-card">
+
+            <h2>Total Registered Students</h2>
+
+            <h1>{{ total_students }}</h1>
+
+        </div>
+
         <div class="dashboard-menu">
 
             <a href="/" class="view-btn">
@@ -31,6 +40,10 @@
             </a>
 
         </div>
+
+        <p>
+            <a href="/">Back to Home</a>
+        </p>
 
     </div>
 
