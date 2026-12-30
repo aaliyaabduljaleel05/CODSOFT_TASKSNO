@@ -3,7 +3,6 @@ from flask import Flask, render_template, request, redirect
 
 app = Flask(__name__)
 
-# Temporary student storage
 students = []
 
 @app.route("/")
@@ -23,13 +22,24 @@ def add_student():
     }
 
     students.append(student)
-
     return redirect("/students")
 
 
 @app.route("/students")
 def view_students():
     return render_template("students.html", students=students)
+
+
+@app.route("/delete_student/<int:student_id>", methods=["POST"])
+def delete_student(student_id):
+    global students
+
+    students = [
+        student for student in students
+        if student["id"] != student_id
+    ]
+
+    return redirect("/students")
 
 
 if __name__ == "__main__":
