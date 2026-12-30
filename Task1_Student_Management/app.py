@@ -1,9 +1,9 @@
 
 from flask import Flask, render_template, request, redirect
+from db import get_connection
 
 app = Flask(__name__)
 
-students = []
 
 
 @app.route("/")
@@ -11,9 +11,17 @@ def home():
     return render_template("index.html")
 
 
+
 @app.route("/dashboard")
 def dashboard():
-    total_students = len(students)
+    connection = get_connection()
+    cursor = connection.cursor()
+
+    cursor.execute("SELECT COUNT(*) FROM students")
+    total_students = cursor.fetchone()[0]
+
+    cursor.close()
+    connection.close()
 
     return render_template(
         "dashboard.html",
@@ -21,50 +29,87 @@ def dashboard():
     )
 
 
+
 @app.route("/add_student", methods=["POST"])
 def add_student():
+    connection = get_connection()
+    cursor = connection.cursor()
 
-    student = {
-        "id": len(students) + 1,
-        "name": request.form["name"],
-        "roll": request.form["roll"],
-        "email": request.form["email"],
-        "department": request.form["department"],
-        "phone": request.form["phone"]
-    }
+    query = """
+        INSERT INTO students
+        (name, roll, email, department, phone)
+        VALUES (%s, %s, %s, %s, %s)
+    """
 
-    students.append(student)
+    values = (
+        request.form["name"],
+        request.form["roll"],
+        request.form["email"],
+        request.form["department"],
+        request.form["phone"]
+    )
+
+    cursor.execute(query, values)
+    connection.commit()
+
+    cursor.close()
+    connection.close()
 
     return redirect("/students")
 
 
+
 @app.route("/students")
 def view_students():
+    connection = get_connection()
+    cursor = connection.cursor(dictionary=True)
+
+    cursor.execute("SELECT * FROM students ORDER BY id")
+    students = cursor.fetchall()
+
+    cursor.close()
+    connection.close()
+
     return render_template(
         "students.html",
         students=students
     )
 
 
+
 @app.route("/delete_student/<int:student_id>", methods=["POST"])
 def delete_student(student_id):
-    global students
+    connection = get_connection()
+    cursor = connection.cursor()
 
-    students = [
-        student for student in students
-        if student["id"] != student_id
-    ]
+    cursor.execute(
+        "DELETE FROM students WHERE id = %s",
+        (student_id,)
+    )
+
+    connection.commit()
+
+    cursor.close()
+    connection.close()
 
     return redirect("/students")
 
 
+
 @app.route("/edit_student/<int:student_id>")
 def edit_student(student_id):
+    connection = get_connection()
+    cursor = connection.cursor(dictionary=True)
 
-    student = next(
-        (s for s in students if s["id"] == student_id),
-        None
+    cursor.execute(
+        "SELECT * FROM students WHERE id = %s",
+        (student_id,)
     )
+
+    student = cursor.fetchone()
+
+    cursor.close()
+    connection.close()
 
     if student is None:
         return "Student not found", 404
@@ -73,23 +118,41 @@ def edit_student(student_id):
         "edit_student.html",
         student=student
     )
-    
+
+
 @app.route("/update_student/<int:student_id>", methods=["POST"])
 def update_student(student_id):
+    connection = get_connection()
+    cursor = connection.cursor()
 
-    for student in students:
+    query = """
+        UPDATE students
+        SET name = %s,
+            roll = %s,
+            email = %s,
+            department = %s,
+            phone = %s
+        WHERE id = %s
+    """
 
-        if student["id"] == student_id:
+    values = (
+        request.form["name"],
+        request.form["roll"],
+        request.form["email"],
+        request.form["department"],
+        request.form["phone"],
+        student_id
+    )
 
-            student["name"] = request.form["name"]
-            student["roll"] = request.form["roll"]
-            student["email"] = request.form["email"]
-            student["department"] = request.form["department"]
-            student["phone"] = request.form["phone"]
+    cursor.execute(query, values)
+    connection.commit()
 
-            break
+    cursor.close()
+    connection.close()
 
     return redirect("/students")
+
+
 
 if __name__ == "__main__":
     app.run(debug=True)
