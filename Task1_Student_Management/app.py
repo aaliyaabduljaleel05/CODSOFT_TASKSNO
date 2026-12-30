@@ -3,11 +3,18 @@ from flask import Flask, render_template, request, redirect
 
 app = Flask(__name__)
 
+
 students = []
+
 
 @app.route("/")
 def home():
     return render_template("index.html")
+
+
+@app.route("/dashboard")
+def dashboard():
+    return render_template("dashboard.html")
 
 
 @app.route("/add_student", methods=["POST"])
@@ -22,8 +29,8 @@ def add_student():
     }
 
     students.append(student)
-    return redirect("/students")
 
+    return redirect("/students")
 
 @app.route("/students")
 def view_students():
@@ -41,7 +48,6 @@ def delete_student(student_id):
 
     return redirect("/students")
 
-
 @app.route("/edit_student/<int:student_id>")
 def edit_student(student_id):
 
@@ -54,7 +60,6 @@ def edit_student(student_id):
         return "Student not found", 404
 
     return render_template("edit_student.html", student=student)
-
 
 @app.route("/update_student/<int:student_id>", methods=["POST"])
 def update_student(student_id):
@@ -69,7 +74,6 @@ def update_student(student_id):
             break
 
     return redirect("/students")
-
-
+    
 if __name__ == "__main__":
     app.run(debug=True)
