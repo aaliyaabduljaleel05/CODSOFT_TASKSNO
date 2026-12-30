@@ -1,4 +1,5 @@
 
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -12,14 +13,16 @@ body {
     color: #263445;
 }
 
+
 .container {
-    max-width: 900px;
+    max-width: 1000px;
     margin: 30px auto;
     padding: 30px;
     background: white;
     border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
 }
+
 
 h1 {
     text-align: center;
@@ -32,11 +35,19 @@ h2 {
     color: #345678;
 }
 
+
+p {
+    margin: 15px 0;
+    line-height: 1.6;
+}
+
+
 label {
     display: block;
     margin: 12px 0 6px;
     font-weight: bold;
 }
+
 
 input {
     width: 100%;
@@ -60,12 +71,15 @@ button:hover {
     background: #173b67;
 }
 
+
 table {
     border-collapse: collapse;
+    width: 100%;
     margin-top: 20px;
 }
 
-th, td {
+th,
+td {
     padding: 12px;
     text-align: left;
     border: 1px solid #ddd;
@@ -76,6 +90,73 @@ th {
     color: white;
 }
 
+
 a {
     color: #245b91;
+}
+
+
+.view-btn {
+    display: inline-block;
+    background: #198754;
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 6px;
+    margin: 10px 5px;
+}
+
+.view-btn:hover {
+    background: #146c43;
+}
+
+
+.dashboard-card {
+    background: #e8f1fa;
+    padding: 25px;
+    margin: 25px 0;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.dashboard-card h1 {
+    font-size: 40px;
+    color: #245b91;
+    margin-top: 15px;
+}
+
+
+.dashboard-menu {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+
+@media screen and (max-width: 600px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 15px;
+        margin: 10px auto;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th,
+    td {
+        padding: 7px;
+    }
+
+    .dashboard-menu {
+        flex-direction: column;
+        align-items: center;
+    }
+
 }
