@@ -17,6 +17,26 @@
 
         <h1>Student Records</h1>
 
+        <!-- Search Students -->
+        <form action="/students" method="GET">
+
+            <label>Search Students</label>
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search by name, roll number or department"
+                value="{{ search }}"
+            >
+
+            <button type="submit">Search</button>
+
+            <a href="/students" class="view-btn">Clear Search</a>
+
+        </form>
+
+        <h2>Student Details</h2>
+
         <table border="1" width="100%">
 
             <thead>
@@ -61,7 +81,7 @@
 
                 <tr>
                     <td colspan="7">
-                        No student records available.
+                        No matching student records found.
                     </td>
                 </tr>
 
